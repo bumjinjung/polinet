@@ -14,7 +14,7 @@ Polinet(Daicel 그룹 엔지니어링 플라스틱 공급사)의 회사 소개 �
 - `site/script.js`: 메뉴, 탭 키보드 조작, products와 applications 탭, 화면 스냅, 현재 화면 표시. `// ---------- 이름 ----------` 구분선으로 기능별로 나뉜다.
 - `site/molding-lab/`: products 다음에 나오는 스크롤 스토리(펠릿 → 사출 → 버스바 → 전기차). 캔버스 하나에 그린다. `molding.js`는 메인 페이지에 `#story`로 임베드되고(`story-embed.css`), `molding-lab/index.html`은 noindex인 단독 테스트 페이지다. 이미지는 `molding-lab/assets/`에서 섹션이 가까워질 때만 불러온다.
 - `site/privacy.html`(개인정보처리방침), `site/terms.html`(법적 고지): `styles.css`를 같이 쓴다.
-- `site/images/`: 사진은 `.webp`. 아이콘, OG 이미지, 로고도 여기 있다.
+- `site/images/`: 사진은 `.webp`. 아이콘(192px), OG 이미지, 로고도 여기 있다. `favicon.ico`와 홈 화면 아이콘(`apple-touch-icon.png`, `apple-touch-icon-precomposed.png`)은 iOS가 루트 경로를 직접 찾기도 해서 `site/` 바로 아래에 둔다.
 - `site/tailwind.config.js`는 쓰이지 않는다(Tailwind를 불러오는 곳이 없음). Tailwind 클래스를 쓰지 않는다.
 - `README.md`는 2025년 10월 초기 상태를 설명하고 있어서 현재 구조와 맞지 않는다. 구조는 이 파일과 코드를 기준으로 본다.
 
@@ -25,7 +25,7 @@ CSS, JS, 아이콘, 공유 이미지는 `?v=` 쿼리로 버전을 붙여 불러�
 - `styles.css`: `index.html`, `privacy.html`, `terms.html` 세 곳에서 참조한다. 값 형식은 `?v=YYYYMMDD` 뒤에 a, b…
 - `script.js`: `index.html`. 형식은 같다.
 - `molding-lab/molding.js`, `molding.css`, `story-embed.css`: 정수 버전(`?v=5`). `molding.js`는 `index.html`과 `molding-lab/index.html` 두 곳에서 참조한다.
-- 파비콘과 아이콘(`?v=5`): `index.html`, `privacy.html`, `terms.html` 세 곳. OG 이미지와 schema 로고(`?v=2`): `index.html`. 바꾸면 버전을 올린다.
+- 파비콘과 아이콘(`?v=6`): `index.html`, `privacy.html`, `terms.html` 세 곳. OG 이미지와 schema 로고(`?v=2`): `index.html`. 바꾸면 버전을 올린다.
 - 버전을 올린 뒤 `grep -rn "파일명?v=" site/`로 참조하는 곳이 모두 같은 값인지 확인한다.
 
 ## 배포
